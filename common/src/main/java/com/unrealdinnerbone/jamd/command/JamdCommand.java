@@ -7,30 +7,31 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import com.mojang.brigadier.suggestion.Suggestions;
 import com.unrealdinnerbone.jamd.WorldType;
 import com.unrealdinnerbone.jamd.util.OreRegistry;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackRepository;
-import net.minecraft.world.flag.FeatureFlagSet;
 
 import java.io.IOException;
-import java.util.Collection;
 
 public class JamdCommand {
 
     private static final DynamicCommandExceptionType INVALID_WORLD_TYPE = new DynamicCommandExceptionType((object) -> Component.translatable("commands.jamd.invalid_world_type", object));
+    private static final SuggestionProvider<CommandSourceStack> WORLD_TYPE_SUGGESTIONS = SuggestionProviders.serverOnly(
+            (server, context, builder) -> SuggestionContext.suggest(WorldType.TYPES.stream().map(WorldType::getName), builder)
+    );
 
     public static void register(CommandDispatcher<CommandSourceStack> commandDispatcher) {
         commandDispatcher.register(Commands.literal("jamd")
-                .requires((commandSourceStack) -> Commands.LEVEL_GAMEMASTERS.check(commandSourceStack.permissions()))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("export")
-                        .then(Commands.argument("type", StringArgumentType.string())
-                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(WorldType.TYPES.stream().map(WorldType::getName), builder))
+                        .then(Commands.argument("type", StringArgument.string())
+                                .suggests(WORLD_TYPE_SUGGESTIONS)
                                 .executes(JamdCommand::export)))
                 .then(Commands.literal("reload")
                         .executes(JamdCommand::reload)));

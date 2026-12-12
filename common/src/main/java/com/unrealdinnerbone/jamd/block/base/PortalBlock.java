@@ -11,8 +11,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
@@ -26,7 +26,7 @@ public abstract class PortalBlock extends Block implements EntityBlock {
     private final WorldType type;
 
     public PortalBlock(Block.Properties properties, WorldType type) {
-        super(properties.strength(5.0F, 6.0F).sound(SoundType.STONE).mapColor(MapColor.COLOR_BLUE));
+        super(properties.strength(5.0F, 6.0F).sound(BlockSoundSets.STONE).mapColor(MapColor.COLOR_BLUE));
         this.type = type;
     }
 
