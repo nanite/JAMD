@@ -6,13 +6,13 @@ import com.unrealdinnerbone.jamd.block.base.PortalTileEntity;
 import com.unrealdinnerbone.jamd.world.CustomFlatLevelSource;
 import com.unrealdinnerbone.trenzalore.api.platform.services.ICreativeTabRegister;
 import com.unrealdinnerbone.trenzalore.api.platform.services.IRegistry;
-import com.unrealdinnerbone.trenzalore.api.registry.AbstractRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.BlockRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.ItemRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.Regeneration;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryEntry;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryObjects;
 import com.unrealdinnerbone.trenzalore.lib.CreativeTabs;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
@@ -32,8 +32,8 @@ public class JAMDRegistry implements IRegistry {
 
     private static final BlockRegistryObjects BLOCKS = Regeneration.createBlockRegistry(JAMD.MOD_ID);
     private static final ItemRegistryObjects ITEMS = Regeneration.createItemRegistry(JAMD.MOD_ID);
-    private static final RegistryObjects<BlockEntityType<?>> TILES = Regeneration.create(JAMD.MOD_ID, Registries.BLOCK_ENTITY_TYPE);
-    private static final RegistryObjects<MapCodec<? extends ChunkGenerator>> CHUNK_GENERATORS = Regeneration.create(JAMD.MOD_ID, Registries.CHUNK_GENERATOR);
+    private static final RegistryObjects<BlockEntityType<?>> TILES = Regeneration.of(JAMD.MOD_ID, BuiltInRegistries.BLOCK_ENTITY_TYPE);
+    private static final RegistryObjects<MapCodec<? extends ChunkGenerator>> CHUNK_GENERATORS = Regeneration.of(JAMD.MOD_ID, BuiltInRegistries.CHUNK_GENERATOR);
 
     public static final RegistryEntry<MapCodec<? extends ChunkGenerator>> CUSTOM_FLAT_LEVEL_SOURCE = CHUNK_GENERATORS.register("mining", () -> CustomFlatLevelSource.CODEC);
 
@@ -56,7 +56,7 @@ public class JAMDRegistry implements IRegistry {
     }
 
     @Override
-    public List<AbstractRegistryObjects<?>> getRegistryObjects() {
+    public List<RegistryObjects<?>> getRegistryObjects() {
         return List.of(BLOCKS, ITEMS, TILES, CHUNK_GENERATORS);
     }
 
